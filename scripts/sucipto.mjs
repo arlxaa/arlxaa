@@ -95,8 +95,8 @@ export function buildSucipto(cfg, root) {
   for (let i = 0; i < 5; i++) info += sprite(ICONS.heart, { K: i < bond ? C.pink3 : C.frameSoft }, { x: vx + i * 27, y: 292, s: 3 });
   if (bond === 5) info += pixelText('MAX', { x: vx + 5 * 27 + 6, y: 290, s: 3, color: C.pink3 });
 
-  // pixel Sucipto pointing at his photo: "itu aku!" (that's me!)
-  const says = fit(m.says ?? 'itu aku! ♥', 260);
+  // pixel Sucipto pointing at his photo: "that's me!"
+  const says = fit(m.says ?? "that's me! ♥", 260);
   const bubW = Math.ceil((layoutText(says.t).w * says.s + 24) / 4) + 2;
   const bubX = 804 - bubW * 4;
   const bubble = `<g class="float">${panel(bubX, 320, bubW, 10, 4, { fill: C.text, border: C.frame, rad: 1 })}`
