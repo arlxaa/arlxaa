@@ -1,0 +1,57 @@
+{
+  "name": "Lele",
+  "greeting": "hello world! i'm",
+  "mascot": {
+    "caption": "Sucipto",
+    "photo": "assets/sucipto.jpg",
+    "photoCaption": "the real one ♥",
+    "level": 99,
+    "info": [
+      ["SPECIES", "Great white shark"],
+      ["HOBBY", "Smiling for photos"],
+      ["FAME", "Internet legend"],
+      ["BFF", "Lele"]
+    ],
+    "friendship": 5,
+    "says": "itu aku! ♥"
+  },
+  "typing": [
+    "> student & web developer",
+    "> turning matcha into code",
+    "> halo! salam kenal ya ~",
+    "> sucipto says hi ~",
+    "> always learning new things ♥"
+  ],
+  "about": {
+    "level": 1,
+    "exp": 65,
+    "info": [
+      ["CLASS", "Student Developer"],
+      ["HOME", "Indonesia"],
+      ["QUEST", "Learning AI & Web Dev"],
+      ["PET", "Sucipto the shark"]
+    ],
+    "bars": [
+      ["CODING", 85, "pink"],
+      ["MATCHA", 70, "matcha"],
+      ["SLEEP", 25, "lavender"],
+      ["CURIOSITY", 100, "mint"]
+    ],
+    "message": "thanks for visiting! let's be friends ♥"
+  },
+  "sections": {
+    "about": "★ ABOUT ME ★",
+    "sucipto": "♥ MEET SUCIPTO ♥",
+    "stack": "★ TECH STACK ★",
+    "stats": "♥ GITHUB STATS ♥",
+    "snake": "★ CONTRIBUTIONS ★"
+  },
+  "footer": {
+    "title": "thanks for visiting! ♥",
+    "subtitle": "made with love, pixels & lots of matcha"
+  },
+  "stats": {
+    "maxLanguages": 6,
+    "excludeLanguages": []
+  }
+}
