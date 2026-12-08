@@ -6,7 +6,7 @@
 
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="hello world! i'm Lele — student and web developer" />
+<img src="assets/header.svg" width="100%" alt="hello world! i'm Lele — student at sunib" />
 
 <!-- socials: delete these comment markers and put your own links in
 <p>

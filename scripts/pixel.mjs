@@ -65,6 +65,13 @@ const FONT = {
   '♥': '.##.##.|#######|#######|.#####.|..###..|...#...|.......',
   '★': '...#...|..###..|#######|.#####.|..###..|.##.##.|##...##',
   '▶': '#...|##..|###.|####|###.|##..|#...', '·': '.|.|.|#|.|.|.', '°': '.#.|#.#|.#.|...|...|...|...',
+  // emoji-style glyphs: letters other than '#' are colours from GLYPH_PAL
+  '🦈': '......D......|.....DG....DD|..GGGGGGG.GD.|.GEGGGGGGGG..|GGGGGGGGGGG..|.WWWWWGGG.GD.|....GD.....DD',
+};
+
+// Colours of the emoji-style glyphs, kept whatever colour the text around them is.
+const GLYPH_PAL = {
+  '🦈': { D: '#56648C', G: '#7F8EB3', W: '#EEF3FF', E: C.line }, // mini Sucipto, same colours as shark.mjs
 };
 
 const glyphCache = new Map();
@@ -80,7 +87,7 @@ function glyph(ch) {
 export const r = (n) => +n.toFixed(2);
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Lay text out on a cell grid. Returns {w, h, cells:[{x,y,ch,i}], advances:[x of each char]} */
+/** Lay text out on a cell grid. Returns {w, h, cells:[{x,y,ch,i,v}], advances:[x of each char]} */
 export function layoutText(str, spacing = 1) {
   const cells = [];
   const advances = [];
@@ -88,7 +95,7 @@ export function layoutText(str, spacing = 1) {
   [...String(str)].forEach((ch, i) => {
     const g = glyph(ch);
     advances.push(cx);
-    g.rows.forEach((row, y) => [...row].forEach((v, x) => { if (v === '#') cells.push({ x: cx + x, y, ch, i }); }));
+    g.rows.forEach((row, y) => [...row].forEach((v, x) => { if (v !== '.') cells.push({ x: cx + x, y, ch, i, v }); }));
     cx += g.w + spacing;
   });
   advances.push(cx);
@@ -139,12 +146,12 @@ export function outlineCells(cells, diagonal = true) {
 
 export const shift = (cells, dx, dy) => cells.map((c) => ({ ...c, x: c.x + dx, y: c.y + dy }));
 
-/** Simple pixel text as a single path. `colorFor(ch)` lets single glyphs (♥, ★) get their own colour. */
+/** Simple pixel text as a single path. `colorFor(ch)` lets single glyphs (♥, ★) get their own colour; 🦈 always keeps its own. */
 export function pixelText(str, { x = 0, y = 0, s = 4, color = C.text, colorFor, attrs = '', spacing = 1 } = {}) {
   const { cells } = layoutText(str, spacing);
   const groups = new Map();
   for (const c of cells) {
-    const col = (colorFor && colorFor(c.ch)) || color;
+    const col = GLYPH_PAL[c.ch]?.[c.v] ?? ((colorFor && colorFor(c.ch)) || color);
     if (!groups.has(col)) groups.set(col, []);
     groups.get(col).push(c);
   }

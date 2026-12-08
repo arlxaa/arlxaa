@@ -30,7 +30,7 @@
 | Link sosmed | di `README.md`, hapus tanda `<!--` dan `-->` di blok *socials*, lalu isi link kamu |
 | Warna bar | `pink`, `yellow`, `lavender`, `mint`, `aqua`, `cyan`, `blue`, `matcha` |
 
-Karakter yang didukung font pixel: huruf, angka, tanda baca umum, dan `♥ ★ ▶ · °`.
+Karakter yang didukung font pixel: huruf, angka, tanda baca umum, `♥ ★ ▶ · °`, dan 🦈 (tampil sebagai Sucipto mini).
 
 ## 3. Cek di komputer sendiri (opsional, perlu Node.js)
 
